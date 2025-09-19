@@ -1,28 +1,71 @@
-import React from "react";
+import { useState } from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+function Home() {
+  const [todoItem, setTodoItem] = useState([]);
 
-//create your first component
-const Home = () => {
-	return (
-		<div className="text-center">
-            
+  const [inputValue, setInputValue] = useState("");
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
-};
+  const validateInput = (event) => {
+    event.preventDefault();
+    if (inputValue === "") {
+      alert("🚨 The input cannot be empty 🚨");
+    } else {
+      setTodoItem([...todoItem, inputValue.trim()]);
+      setInputValue("");
+    }
+  };
+
+  const deleteTodo = (todoToBeDeleted) => {
+    const newTodoList = todoItem.filter((todo) => todo !== todoToBeDeleted);
+    setTodoItem(newTodoList);
+  };
+
+  return (
+    <div className="wrapper">
+      <header>
+        <h1>todos</h1>
+      </header>
+      <main>
+        <form onSubmit={validateInput}>
+          <input
+            type="text"
+            name="todoInput"
+            id="todoInput"
+            placeholder="Add a todo"
+            onChange={(e) => setInputValue(e.target.value)}
+            value={inputValue}
+          />
+          <button type="button" onClick={validateInput}>
+            Add +
+          </button>
+        </form>
+          {todoItem.length === 0 ? (
+            <p>No to-dos, add a task to do!</p>
+          ) : (
+			<ul className="todo-list"> {
+				todoItem.map((todo, index) => {
+				return (
+					<li key={index} tabIndex={0}>
+					{todo}
+					<button
+						type="button"
+						className="icon hidden"
+						onClick={() => deleteTodo(todo)}
+					>
+						<i className="fa-regular fa-trash-can"></i>
+					</button>
+					</li>
+				);
+				})}
+          </ul>
+		)}
+      </main>
+	  <footer>
+		<hr />
+		<p>2025 &copy; <a href="http://github.com/hereisphil" target="_blank">Phillip Cantu</a></p>
+	  </footer>
+    </div>
+  );
+}
 
 export default Home;
